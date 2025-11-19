@@ -4,6 +4,7 @@ struct Node {
     int data;
     Node* left;
     Node* right;
+    vector<int> path;
     Node(int value) {
         data = value;
         left = nullptr;
@@ -47,14 +48,19 @@ class BinaryTree {
                     q.push(current->left);
                     i++;
                 }
-
-                // Create and link the right child
                 if (i < values.size()) {
                     current->right = new Node(values[i]);
                     q.push(current->right);
                     i++;
                 }
             }
+        }
+        Node* getNodeByPath(vector<int> path) {
+            Node* current = root;
+            for (int i = 0; i < path.size(); i++) {
+                current = path[i] == 1 ? current->right : current->left;
+            }
+            return current;
         }
         void print() {
             printInOrder(root);
@@ -65,8 +71,12 @@ class BinaryTree {
         ;
 };
 int main() {
-    vector<int> values = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    vector<int> values = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
     BinaryTree tree(values);
     Node* root = tree.getRoot();
+    tree.print();
+    vector<int> path = {0, 1, 0};
+    Node* node = tree.getNodeByPath(path);
+    cout << node->data << endl;
     return 0;
 }
